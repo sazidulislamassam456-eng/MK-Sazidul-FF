@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK Sazidul FF | Premium Free Fire ID Store</title>
+  <!-- Supabase JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg-dark: #090b10;
+      --bg-card: #121622;
+      --accent: #ff9900;
+      --accent-glow: rgba(255, 153, 0, 0.45);
+      --secondary: #00e5ff;
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ================= 4-SECOND 3D PRELOADER ================= */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #161d30 0%, #06080c 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-logo-wrap {
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent), var(--secondary));
+      box-shadow: 0 0 35px var(--accent-glow);
+      animation: spin3D 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-style: preserve-3d;
+    }
+
+    .loader-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #090b10;
+    }
+
+    .loader-title {
+      margin-top: 24px;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff, var(--accent), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: translateY(25px) scale(0.9);
+      animation: titleReveal 1.3s ease forwards 1.3s;
+      text-align: center;
+      padding: 0 15px;
+    }
+
+    .loader-bar {
+      width: 220px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      margin-top: 18px;
+      overflow: hidden;
+    }
+
+    .loader-progress {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--secondary));
+      animation: loadFill 4s linear forwards;
+    }
+
+    @keyframes spin3D {
+      0% { transform: rotateY(-180deg) rotateX(25deg) scale(0.3); opacity: 0; }
+      50% { transform: rotateY(15deg) rotateX(-10deg) scale(1.08); opacity: 1; }
+      100% { transform: rotateY(0deg) rotateX(0deg) scale(1); opacity: 1; }
+    }
+
+    @keyframes titleReveal {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes loadFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      background: rgba(18, 22, 34, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .admin-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .admin-btn:hover {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    /* ================= MAIN STORE GRID ================= */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px 50px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #171e31 0%, #0f1320 100%);
+      border: 1px solid rgba(255, 153, 0, 0.25);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-banner h2 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .accounts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    /* ================= ACCOUNT CARD & SLIDER ================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      border-color: rgba(255, 153, 0, 0.35);
+    }
+
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #07090e;
+      overflow: hidden;
+    }
+
+    .slider-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.35s ease-in-out;
+    }
+
+    .slider-track img {
+      min-width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .slider-btn.prev { left: 10px; }
+    .slider-btn.next { right: 10px; }
+
+    .photo-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 10px;
+    }
+
+    .price-tag {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--success);
+    }
+
+    .buy-btn {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .buy-btn:hover {
+      transform: scale(1.03);
+      filter: brightness(1.08);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #0c0f17;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .insta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 22px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 15px rgba(220, 39, 67, 0.4);
+      transition: transform 0.2s;
+      margin-bottom: 14px;
+    }
+
+    .insta-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .copyright {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* ================= MODALS (ADMIN & LIGHTBOX) ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #151a28;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: #0c0f18;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      font-size: 0.95rem;
+    }
+
+    .btn-add-card {
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--secondary);
+      border: 1px dashed var(--secondary);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .btn-add-card:hover {
+      background: rgba(0, 229, 255, 0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.88rem;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* Multi-Account Form Block */
+    .account-form-block {
+      background: #0e1320;
+      border: 1px solid rgba(255, 153, 0, 0.3);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .block-badge {
+      background: rgba(255, 153, 0, 0.18);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .screenshot-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ss-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .admin-item-list {
+      margin-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 16px;
+    }
+
+    .admin-item {
+      background: #0d111a;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Fullscreen image preview */
+    #lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 4-SECOND 3D PRELOADER ================= -->
+  <div id="preloader">
+    <div class="loader-logo-wrap">
+      <img id="preloaderLogo" src="logo.png" alt="MK Sazidul FF" onerror="this.src='https://via.placeholder.com/150/ff9900/000000?text=MK'" />
+    </div>
+    <div class="loader-title">MK Sazidul FF</div>
+    <div class="loader-bar"><div class="loader-progress"></div></div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="brand">
+      <img id="headerLogo" src="logo.png" alt="MK Sazidul FF Logo" onerror="this.src='https://via.placeholder.com/100/ff9900/000000?text=MK'" />
+      <h1>MK Sazidul FF</h1>
+    </div>
+    <button class="admin-btn" onclick="openAdminModal()">
+      <i class="fa-solid fa-user-shield"></i> Admin
+    </button>
+  </header>
+
+  <!-- ================= MAIN STORE ================= -->
+  <main>
+    <div class="hero-banner">
+      <h2>🔥 Trusted Free Fire ID Store 🔥</h2>
+      <p>100% Safe & Instant Delivery • Direct WhatsApp Deal</p>
+    </div>
+
+    <div id="accountsGrid" class="accounts-grid"></div>
+  </main>
+
+  <!-- ================= FOOTER WITH INSTAGRAM LINK ================= -->
+  <footer>
+    <a class="insta-link" href="https://www.instagram.com/mk_sazidul2525?evlk=cDl3bTd0NnJrczdh" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-instagram fa-lg"></i> Follow on Instagram (@mk_sazidul2525)
+    </a>
+    <div class="copyright">© 2026 MK Sazidul FF. All Rights Reserved.</div>
+  </footer>
+
+  <!-- ================= ADMIN MODAL ================= -->
+  <div id="adminModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="adminModalTitle">Seller Admin Login</h3>
+        <button class="close-modal" onclick="closeAdminModal()">&times;</button>
+      </div>
+
+      <!-- STEP 1: FIRST-TIME LOCK LOGIN -->
+      <div id="authSection">
+        <p id="authHint" style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 12px;"></p>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="adminUser" placeholder="Enter Username" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="adminPass" placeholder="Enter Password" />
+        </div>
+        <button class="btn-primary" onclick="handleAdminAuth()">Login / Lock Credentials</button>
+        <div id="authError" class="error-msg"></div>
+      </div>
+
+      <!-- STEP 2: DASHBOARD (ADD MULTIPLE CARDS / EDIT / DELETE ACCOUNTS & LOGO) -->
+      <div id="dashboardSection" style="display: none;">
+        <!-- Logo Customization -->
+        <div class="form-group" style="background: #0d111a; padding: 12px; border-radius: 10px;">
+          <label><i class="fa-solid fa-image"></i> Change Website Logo Photo</label>
+          <input type="file" accept="image/*" onchange="uploadLogoPhoto(event)" />
+        </div>
+
+        <h4 id="formModeTitle" style="margin: 14px 0 10px; color: var(--accent);">+ Add Free Fire Account Cards</h4>
+        <input type="hidden" id="editAccountId" />
+
+        <!-- Dynamic Container for Multiple Account Cards -->
+        <div id="accountBlocksContainer"></div>
+
+        <!-- Button to Add More Account Cards on Tap -->
+        <button type="button" id="addMoreCardBtn" class="btn-add-card" onclick="addAccountFormBlock()">
+          <i class="fa-solid fa-layer-group"></i> + Add Another Account Card
+        </button>
+
+        <div style="display: flex; gap: 10px;">
+          <button id="saveAllBtn" class="btn-primary" onclick="saveAccountsBatch()">Save All Accounts Live</button>
+          <button id="cancelEditBtn" class="btn-secondary" style="display: none;" onclick="resetAccountForm()">Cancel</button>
+        </div>
+
+        <div class="admin-item-list">
+          <h4 style="margin-bottom: 10px;">Manage Listed Accounts (<span id="listedCount">0</span>)</h4>
+          <div id="adminAccountsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FULLSCREEN IMAGE LIGHTBOX ================= -->
+  <div id="lightbox" class="modal-overlay" onclick="this.classList.remove('active')">
+    <img id="lightboxImg" src="" alt="Screenshot Preview" />
+  </div>
+
+  <script>
+    // ================= 1. SUPABASE CONFIGURATION =================
+    const SUPABASE_URL = "https://esikywjlmvipawgetxgs.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publicable_84zled4-x_KHDgNaEaYzAQ_yQ62zyqW";
+    const WHATSAPP_NUMBER = "918073075994";
+
+    let supabaseClient = null;
+    if (SUPABASE_URL.startsWith("http") && window.supabase) {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    // ================= 2. 4-SECOND 3D PRELOADER =================
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("preloader").classList.add("hidden");
+      }, 4000);
+    });
+
+    // ================= 3. STATE & DATABASE SYNC =================
+    let storeState = {
+      logoUrl: "logo.png",
+      adminCreds: null,
+      accounts: [
+        {
+          id: "demo-1",
+          title: "Level 74 | Evo Scar + Criminal Bundle",
+          price: "2499",
+          desc: "• Evo Guns: Scar Max, AK47 Lvl 5\n• Rare Bundles & Emotes\n• Login: Facebook / Google Fresh",
+          screenshots: [
+            "https://via.placeholder.com/600x400/182035/ff9900?text=Profile+Screenshot+1",
+            "https://via.placeholder.com/600x400/182035/00e5ff?text=Vault+Screenshot+2"
+          ]
+        }
+      ]
+    };
+
+    const sliderPositions = {};
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function loadStoreData() {
+      const localData = localStorage.getItem("mk_sazidul_store");
+      if (localData) {
+        try {
+          storeState = JSON.parse(localData);
+        } catch (e) {
+          console.warn("Local parse error:", e);
+        }
+      }
+
+      if (supabaseClient) {
+        try {
+          const { data } = await supabaseClient
+            .from("store_data")
+            .select("payload")
+            .eq("id", 1)
+            .single();
+          if (data && data.payload) {
+            storeState = data.payload;
+            localStorage.setItem("mk_sazidul_store", JSON.stringify(storeState));
+          }
+        } catch (err) {
+          console.warn("Supabase fetch skipped/fallback to local:", err);
+        }
+      }
+
+      applyLogo();
+      renderAccounts();
+    }
+
+    async function persistStoreData() {
+      localStorage.setItem("mk_sazidul_store", JSON.stringify(storeState));
+
+      if (supabaseClient) {
+        try {
+          await supabaseClient
+            .from("store_data")
+            .upsert({ id: 1, payload: storeState });
+        } catch (err) {
+          console.error("Supabase sync error:", err);
+        }
+      }
+    }
+
+    function applyLogo() {
+      if (storeState.logoUrl) {
+        document.getElementById("preloaderLogo").src = storeState.logoUrl;
+        document.getElementById("headerLogo").src = storeState.logoUrl;
+      }
+    }
+
+    // ================= 4. RENDER STORE CARDS =================
+    function renderAccounts() {
+      const grid = document.getElementById("accountsGrid");
+      grid.innerHTML = "";
+
+      if (!storeState.accounts || !storeState.accounts.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted); text-align:center; grid-column:1/-1;">Abhi koi account listed nahi hai. Admin panel se add karein!</p>`;
+        return;
+      }
+
+      storeState.accounts.forEach((acc) => {
+        sliderPositions[acc.id] = 0;
+        const pics = acc.screenshots && acc.screenshots.length
+          ? acc.screenshots
+          : ["https://via.placeholder.com/600x400/182035/ffffff?text=No+Screenshot"];
+
+        const waMessage = encodeURIComponent(
+          `Hello MK Sazidul FF! Mujhe ye Free Fire ID kharidni hai:\n\n*Account:* ${acc.title}\n*Price:* ₹${acc.price}\n\nKya ye available hai?`
+        );
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="slider-container">
+            <div class="slider-track" id="track-${acc.id}">
+              ${pics.map((src) => `<img src="${escapeHtml(src)}" alt="${escapeHtml(acc.title)}" onclick="openLightbox('${escapeHtml(src)}')" />`).join("")}
+            </div>
+            ${pics.length > 1 ? `
+              <button class="slider-btn prev" onclick="moveSlide('${acc.id}', -1, ${pics.length})"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="slider-btn next" onclick="moveSlide('${acc.id}', 1, ${pics.length})"><i class="fa-solid fa-chevron-right"></i></button>
+            ` : ""}
+            <span class="photo-badge" id="badge-${acc.id}">1 / ${pics.length}</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">${escapeHtml(acc.title)}</h3>
+              <p class="card-desc">${escapeHtml(acc.desc)}</p>
+            </div>
+            <div class="card-footer">
+              <div class="price-tag">₹${escapeHtml(acc.price)}</div>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="buy-btn">
+                <i class="fa-brands fa-whatsapp fa-lg"></i> Buy Now
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function moveSlide(id, dir, total) {
+      sliderPositions[id] = (sliderPositions[id] + dir + total) % total;
+      const track = document.getElementById(`track-${id}`);
+      const badge = document.getElementById(`badge-${id}`);
+      if (track) track.style.transform = `translateX(-${sliderPositions[id] * 100}%)`;
+      if (badge) badge.textContent = `${sliderPositions[id] + 1} / ${total}`;
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("active");
+    }
+
+    // ================= 5. FIRST-TIME LOCK ADMIN AUTH =================
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("active");
+      document.getElementById("authError").textContent = "";
+      const hint = document.getElementById("authHint");
+      if (!storeState.adminCreds) {
+        hint.textContent = "First-Time Setup: Jo Username & Password aap abhi dalenge wahi hamesha ke liye lock ho jayega.";
+      } else {
+        hint.textContent = "Locked Admin Login: Apna saved Username & Password dalein.";
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("active");
+    }
+
+    async function handleAdminAuth() {
+      const user = document.getElementById("adminUser").value.trim();
+      const pass = document.getElementById("adminPass").value.trim();
+      const errEl = document.getElementById("authError");
+
+      if (!user || !pass) {
+        errEl.textContent = "Username aur Password dono bharna zaroori hai!";
+        return;
+      }
+
+      if (!storeState.adminCreds) {
+        storeState.adminCreds = { user, pass };
+        await persistStoreData();
+        unlockDashboard();
+      } else {
+        if (user === storeState.adminCreds.user && pass === storeState.adminCreds.pass) {
+          unlockDashboard();
+        } else {
+          errEl.textContent = "Wrong Username or Password! Access Denied.";
+        }
+      }
+    }
+
+    function unlockDashboard() {
+      document.getElementById("authSection").style.display = "none";
+      document.getElementById("dashboardSection").style.display = "block";
+      document.getElementById("adminModalTitle").textContent = "MK Sazidul FF - Seller Panel";
+      resetAccountForm();
+      renderAdminList();
+    }
+
+    // ================= 6. MULTI-ACCOUNT CARD BUILDER =================
+    function addAccountFormBlock(data = null) {
+      const container = document.getElementById("accountBlocksContainer");
+      const block = document.createElement("div");
+      block.className = "account-form-block";
+
+      block.innerHTML = `
+        <div class="block-header">
+          <span class="block-badge">Account Card</span>
+          <button type="button" class="btn-danger remove-block-btn" onclick="removeAccountFormBlock(this)">
+            <i class="fa-solid fa-trash"></i> Remove Card
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label>Account Title / Level (e.g., Level 72 | Cobra MP40 Max)</label>
+          <input type="text" class="blk-title" placeholder="Enter ID Title" value="${data ? escapeHtml(data.title) : ""}" />
+        </div>
+
+        <div class="form-group">
+          <label>Price (₹)</label>
+          <input type="number" class="blk-price" placeholder="e.g., 1499" value="${data ? escapeHtml(data.price) : ""}" />
+        </div>
+
+        <div class="form-group">
+          <label>Account Details (Gun Skins, Bundles, Login Type)</label>
+          <textarea class="blk-desc" rows="3" placeholder="Write full details...">${data ? escapeHtml(data.desc) : ""}</textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Screenshots (Add as many as you want)</label>
+          <div class="screenshot-inputs"></div>
+          <button type="button" class="btn-secondary" onclick="addScreenshotField(this.previousElementSibling)">
+            <i class="fa-solid fa-plus"></i> Add More Screenshot
+          </button>
+        </div>
+      `;
+
+      container.appendChild(block);
+
+      const ssContainer = block.querySelector(".screenshot-inputs");
+      if (data && data.screenshots && data.screenshots.length) {
+        data.screenshots.forEach((src) => addScreenshotField(ssContainer, src));
+      } else {
+        addScreenshotField(ssContainer);
+      }
+
+      refreshBlockNumbers();
+    }
+
+    function removeAccountFormBlock(btn) {
+      const container = document.getElementById("accountBlocksContainer");
+      if (container.children.length <= 1) {
+        alert("Kam se kam 1 Account Card form hona zaroori hai.");
+        return;
+      }
+      btn.closest(".account-form-block").remove();
+      refreshBlockNumbers();
+    }
+
+    function refreshBlockNumbers() {
+      const blocks = document.querySelectorAll("#accountBlocksContainer .account-form-block");
+      blocks.forEach((blk, index) => {
+        const badge = blk.querySelector(".block-badge");
+        if (badge) badge.textContent = `Account Card #${index + 1}`;
+        const removeBtn = blk.querySelector(".remove-block-btn");
+        if (removeBtn) {
+          removeBtn.style.display = blocks.length > 1 ? "inline-block" : "none";
+        }
+      });
+    }
+
+    function addScreenshotField(ssContainer, existingDataUrl = "") {
+      const row = document.createElement("div");
+      row.className = "ss-row";
+      row.innerHTML = `
+        <input type="file" accept="image/*" onchange="convertFileToBase64(this)" />
+        <input type="hidden" class="ss-value" value="${escapeHtml(existingDataUrl)}" />
+        <span style="font-size:0.8rem; color:${existingDataUrl ? '#22c55e' : '#9ca3af'};">
+          ${existingDataUrl ? '✔ Ready' : 'Select file'}
+        </span>
+        <button type="button" class="btn-danger" onclick="this.parentElement.remove()">X</button>
+      `;
+      ssContainer.appendChild(row);
+    }
+
+    function convertFileToBase64(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 900;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL("image/jpeg", 0.78);
+          input.parentElement.querySelector(".ss-value").value = compressed;
+          const statusSpan = input.parentElement.querySelector("span");
+          statusSpan.textContent = "✔ Ready";
+          statusSpan.style.color = "#22c55e";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function uploadLogoPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        storeState.logoUrl = e.target.result;
+        applyLogo();
+        await persistStoreData();
+        alert("Logo photo update ho gayi!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveAccountsBatch() {
+      const editId = document.getElementById("editAccountId").value;
+      const blocks = Array.from(document.querySelectorAll("#accountBlocksContainer .account-form-block"));
+      const collected = [];
+
+      for (let i = 0; i < blocks.length; i++) {
+        const blk = blocks[i];
+        const title = blk.querySelector(".blk-title").value.trim();
+        const price = blk.querySelector(".blk-price").value.trim();
+        const desc = blk.querySelector(".blk-desc").value.trim();
+
+        if (!title || !price) {
+          alert(`Account Card #${i + 1} me Title aur Price dalna zaroori hai!`);
+          return;
+        }
+
+        const screenshots = Array.from(blk.querySelectorAll(".ss-value"))
+          .map((el) => el.value)
+          .filter((val) => val.length > 0);
+
+        collected.push({ title, price, desc, screenshots });
+      }
+
+      if (editId) {
+        const idx = storeState.accounts.findIndex((a) => a.id === editId);
+        if (idx !== -1 && collected.length) {
+          storeState.accounts[idx] = { id: editId, ...collected[0] };
+        }
+      } else {
+        const now = Date.now();
+        const newItems = collected.map((item, idx) => ({
+          id: `acc-${now}-${idx}`,
+          ...item
+        }));
+        storeState.accounts.unshift(...newItems);
+      }
+
+      await persistStoreData();
+      renderAccounts();
+      renderAdminList();
+      resetAccountForm();
+      alert(`${collected.length} Account Card(s) live save ho gaye!`);
+    }
+
+    function editAccount(id) {
+      const acc = storeState.accounts.find((a) => a.id === id);
+      if (!acc) return;
+
+      document.getElementById("editAccountId").value = acc.id;
+      document.getElementById("formModeTitle").textContent = "Edit Account Card";
+      document.getElementById("saveAllBtn").textContent = "Update Account Live";
+      document.getElementById("addMoreCardBtn").style.display = "none";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+
+      const container = document.getElementById("accountBlocksContainer");
+      container.innerHTML = "";
+      addAccountFormBlock(acc);
+    }
+
+    async function deleteAccount(id) {
+      if (!confirm("Kya aap is account ko delete karna chahte hain?")) return;
+      storeState.accounts = storeState.accounts.filter((a) => a.id !== id);
+      await persistStoreData();
+      renderAccounts();
+      renderAdminList();
+    }
+
+    function resetAccountForm() {
+      document.getElementById("editAccountId").value = "";
+      document.getElementById("formModeTitle").textContent = "+ Add Free Fire Account Cards";
+      document.getElementById("saveAllBtn").textContent = "Save All Accounts Live";
+      document.getElementById("addMoreCardBtn").style.display = "flex";
+      document.getElementById("cancelEditBtn").style.display = "none";
+
+      const container = document.getElementById("accountBlocksContainer");
+      container.innerHTML = "";
+      addAccountFormBlock();
+    }
+
+    function renderAdminList() {
+      const list = document.getElementById("adminAccountsList");
+      const countEl = document.getElementById("listedCount");
+      list.innerHTML = "";
+      if (countEl) countEl.textContent = storeState.accounts.length;
+
+      storeState.accounts.forEach((acc) => {
+        const div = document.createElement("div");
+        div.className = "admin-item";
+        div.innerHTML = `
+          <div>
+            <strong>${escapeHtml(acc.title)}</strong><br/>
+            <span style="color:#22c55e; font-size:0.85rem;">₹${escapeHtml(acc.price)} • ${(acc.screenshots || []).length} Photos</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-secondary" onclick="editAccount('${acc.id}')">Edit</button>
+            <button class="btn-danger" onclick="deleteAccount('${acc.id}')">Delete</button>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // Initialize Store
+    loadStoreData();
+  </script>
+</body>
+</html>
